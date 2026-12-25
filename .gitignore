@@ -1,0 +1,29 @@
+# Environment & Secrets
+.env
+.env.*
+
+# Node.js
+node_modules/
+dist/
+.vite/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# IDE & Tools
+.vscode/
+.idea/
+.codex/
+.agents/
+.aws/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker volumes
+data/

@@ -1,0 +1,12 @@
+{
+  "brandName": "灵犀 · LingXi",
+  "backToLobby": "返回大厅",
+  "copyLink": "复制链接",
+  "loading": "加载中...",
+  "error": "操作失败",
+  "wsDisconnected": "连接已断开，正在重连...",
+  "wsFailed": "WebSocket 连接失败",
+  "unauthorized": "未登录，请先登录",
+  "games": "游戏大厅",
+  "logout": "退出登录"
+}

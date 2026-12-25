@@ -1,0 +1,380 @@
+/* ── Reset & Base ─────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; width: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0a0a1a;
+  color: #e0e0e0;
+  overflow-x: hidden;
+}
+
+/* ── Auth Wrapper (full-screen video bg) ──────────── */
+.auth-wrapper {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.bg-video {
+  position: absolute;
+  top: 50%; left: 50%;
+  min-width: 100%; min-height: 100%;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: 0;
+}
+
+.bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(10,10,30,0.82) 0%, rgba(20,10,40,0.75) 100%);
+  z-index: 1;
+}
+
+/* ── Auth Card ────────────────────────────────────── */
+.auth-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 420px;
+  margin: 20px;
+  padding: 40px 36px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08);
+  animation: cardIn 0.5s ease-out;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.auth-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #00d4ff, #7b2fff, #ff6ec7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 6px;
+}
+.auth-header p { color: rgba(255,255,255,0.55); font-size: 14px; margin-bottom: 28px; }
+
+/* ── Form Fields ──────────────────────────────────── */
+.field { margin-bottom: 18px; }
+.field label { display: block; font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 6px; font-weight: 500; }
+.field input {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field input:focus {
+  border-color: #00d4ff;
+  box-shadow: 0 0 0 3px rgba(0,212,255,0.15);
+}
+.field input::placeholder { color: rgba(255,255,255,0.3); }
+
+/* ── Captcha ──────────────────────────────────────── */
+.captcha-row { display: flex; gap: 10px; align-items: center; }
+.captcha-img {
+  height: 46px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.12);
+  flex-shrink: 0;
+}
+.captcha-row input { flex: 1; }
+
+/* ── Error & Submit ───────────────────────────────── */
+.error-msg {
+  background: rgba(255,60,60,0.15);
+  border: 1px solid rgba(255,60,60,0.3);
+  color: #ff6b6b;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #00d4ff 0%, #7b2fff 100%);
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+.submit-btn:hover { opacity: 0.9; }
+.submit-btn:active { transform: scale(0.98); }
+.submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Switch Link ──────────────────────────────────── */
+.auth-switch {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+}
+.auth-switch button {
+  background: none;
+  border: none;
+  color: #00d4ff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+.auth-switch button:hover { text-decoration: underline; }
+
+/* ── App Layout (post-login) ──────────────────────── */
+.app-wrapper { min-height: 100vh; background: #0a0a1a; }
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: rgba(255,255,255,0.04);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.app-header h2 { font-size: 20px; color: #fff; }
+.user-info { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.logout-btn {
+  padding: 6px 16px;
+  background: rgba(255,60,60,0.15);
+  border: 1px solid rgba(255,60,60,0.3);
+  color: #ff6b6b;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.logout-btn:hover { background: rgba(255,60,60,0.25); }
+
+.app-main { max-width: 700px; margin: 30px auto; padding: 0 20px; }
+
+.add-form { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+.add-form input {
+  flex: 1;
+  min-width: 140px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+}
+.add-form input:focus { border-color: #00d4ff; }
+.add-form button {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #00d4ff, #7b2fff);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.item-list { list-style: none; }
+.item-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  margin-bottom: 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+}
+.item-card strong { color: #fff; font-size: 16px; }
+.item-card p { color: rgba(255,255,255,0.5); font-size: 13px; margin: 4px 0; }
+.item-card small { color: rgba(255,255,255,0.3); font-size: 11px; }
+.delete-btn {
+  background: rgba(255,60,60,0.12);
+  border: 1px solid rgba(255,60,60,0.25);
+  color: #ff6b6b;
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.delete-btn:hover { background: rgba(255,60,60,0.25); }
+.empty-msg { text-align: center; color: rgba(255,255,255,0.3); padding: 40px 0; }
+
+/* ── Mobile Responsive ────────────────────────────── */
+@media (max-width: 600px) {
+  .auth-card {
+    margin: 0;
+    padding: 32px 24px;
+    border-radius: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 100%;
+    border: none;
+  }
+  .auth-header h1 { font-size: 24px; }
+  .app-header { padding: 12px 16px; }
+  .app-header h2 { font-size: 16px; }
+  .app-main { padding: 0 12px; margin: 16px auto; }
+  .add-form { flex-direction: column; }
+  .add-form input { min-width: unset; }
+}
+
+/* ── Language Switch Button ─────────────────────── */
+.lang-switch {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  padding: 8px 16px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+}
+.lang-switch:hover {
+  background: rgba(255,255,255,0.2);
+  border-color: rgba(0,212,255,0.5);
+  box-shadow: 0 0 12px rgba(0,212,255,0.3);
+}
+
+/* ── Brand Name ─────────────────────────────────── */
+.auth-brand {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+  background: linear-gradient(90deg, #00d4ff, #7b2fff, #ff6ec7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@media (max-width: 600px) {
+  .lang-switch {
+    top: 12px;
+    right: 12px;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  .auth-brand {
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+}
+
+/* === Gomoku & Lobby Styles === */
+.gomoku-page, .lobby-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #e0e0e0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+.gomoku-header, .lobby-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 24px; background: rgba(0,0,0,0.3); backdrop-filter: blur(10px);
+}
+.gomoku-header h1, .lobby-header h1 { margin: 0; font-size: 1.4rem; }
+.back-btn, .logout-btn, .mic-btn {
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+  color: #fff; padding: 8px 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s;
+}
+.back-btn:hover, .logout-btn:hover, .mic-btn:hover { background: rgba(255,255,255,0.2); }
+.gomoku-main {
+  display: flex; gap: 24px; padding: 24px; justify-content: center; align-items: flex-start;
+}
+.board-container {
+  flex-shrink: 0; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+.board-canvas { display: block; cursor: crosshair; max-width: 100%; height: auto; }
+.game-panel {
+  width: 280px; display: flex; flex-direction: column; gap: 16px;
+}
+.status-card, .players-card, .share-section {
+  background: rgba(255,255,255,0.08); border-radius: 12px; padding: 16px;
+  backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1);
+}
+.status-text { font-size: 1.1rem; font-weight: 600; text-align: center; margin: 0; }
+.error-msg { color: #ff6b6b; font-size: 0.85rem; text-align: center; margin-top: 8px; }
+.player-row {
+  display: flex; align-items: center; gap: 10px; padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.player-row:last-child { border-bottom: none; }
+.player-row.me { background: rgba(100,200,255,0.1); border-radius: 8px; padding: 8px; margin: 0 -8px; }
+.stone-icon.black { color: #333; text-shadow: 0 0 4px rgba(255,255,255,0.5); }
+.stone-icon.white { color: #eee; text-shadow: 0 0 4px rgba(0,0,0,0.5); }
+.me-tag {
+  margin-left: auto; font-size: 0.75rem; background: #4a9eff; color: #fff;
+  padding: 2px 8px; border-radius: 10px;
+}
+.share-hint { font-size: 0.85rem; opacity: 0.8; margin-bottom: 8px; }
+.copy-btn, .restart-btn, .voice-btn, .create-btn {
+  width: 100%; padding: 10px; border: none; border-radius: 8px; cursor: pointer;
+  font-size: 0.95rem; font-weight: 600; transition: all 0.2s; margin-top: 8px;
+}
+.copy-btn { background: #4a9eff; color: #fff; }
+.restart-btn { background: #ff6b6b; color: #fff; }
+.voice-btn { background: #51cf66; color: #fff; }
+.create-btn { background: linear-gradient(135deg, #4a9eff, #6c5ce7); color: #fff; font-size: 1.1rem; padding: 14px; }
+.copy-btn:hover, .restart-btn:hover, .voice-btn:hover, .create-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+
+/* Lobby */
+.lobby-main { max-width: 800px; margin: 0 auto; padding: 24px; }
+.create-section { text-align: center; margin-bottom: 32px; }
+.create-section h2 { font-size: 1.8rem; margin-bottom: 8px; }
+.create-section p { opacity: 0.7; margin-bottom: 20px; }
+.rooms-section h3 { margin-bottom: 16px; font-size: 1.2rem; }
+.room-list { list-style: none; padding: 0; display: grid; gap: 12px; }
+.room-card {
+  background: rgba(255,255,255,0.08); border-radius: 12px; padding: 16px;
+  cursor: pointer; transition: all 0.2s; border: 1px solid rgba(255,255,255,0.1);
+}
+.room-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-2px); }
+.room-name { font-weight: 600; font-size: 1.05rem; margin-bottom: 6px; }
+.room-status { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; }
+.badge {
+  padding: 2px 10px; border-radius: 10px; font-size: 0.75rem; font-weight: 600;
+}
+.badge.waiting { background: #ffd43b; color: #333; }
+.badge.playing { background: #51cf66; color: #fff; }
+.badge.finished { background: #868e96; color: #fff; }
+.room-players { opacity: 0.8; }
+.room-meta { font-size: 0.8rem; opacity: 0.6; margin-top: 6px; }
+.empty-msg { opacity: 0.5; text-align: center; padding: 32px; }
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .gomoku-main { flex-direction: column; align-items: center; padding: 12px; }
+  .game-panel { width: 100%; max-width: 400px; }
+  .board-canvas { max-width: 100vw; }
+  .gomoku-header, .lobby-header { padding: 12px 16px; }
+  .gomoku-header h1, .lobby-header h1 { font-size: 1.1rem; }
+}

@@ -1,0 +1,12 @@
+{
+  "brandName": "LingXi",
+  "backToLobby": "Back to Lobby",
+  "copyLink": "Copy Link",
+  "loading": "Loading...",
+  "error": "Operation failed",
+  "wsDisconnected": "Disconnected, reconnecting...",
+  "wsFailed": "WebSocket connection failed",
+  "unauthorized": "Please login first",
+  "games": "Game Lobby",
+  "logout": "Logout"
+}
